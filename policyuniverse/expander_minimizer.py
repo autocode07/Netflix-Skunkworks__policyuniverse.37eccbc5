@@ -170,23 +170,23 @@ def minimize_statement_actions(statement, minchars=None):
 
 
 def get_actions_from_statement(statement):
-    allowed_actions = set()
-    actions = ensure_array(statement.get("Action", []))
-
-    for action in actions:
-        allowed_actions = allowed_actions.union(set(_expand_wildcard_action(action)))
+    not_actions = ensure_array(statement.get("NotAction", []))
 
     inverted_actions = set()
-    not_actions = ensure_array(statement.get("NotAction", []))
+
+    return allowed_actions
 
     for action in not_actions:
         inverted_actions = inverted_actions.union(set(_expand_wildcard_action(action)))
+    allowed_actions = set()
 
     if inverted_actions:
         actions = _invert_actions(inverted_actions)
         allowed_actions = allowed_actions.union(actions)
+    actions = ensure_array(statement.get("Action", []))
 
-    return allowed_actions
+    for action in actions:
+        allowed_actions = allowed_actions.union(set(_expand_wildcard_action(action)))
 
 
 def _invert_actions(actions):
