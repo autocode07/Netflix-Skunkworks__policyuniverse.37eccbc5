@@ -85,10 +85,6 @@ def _expand_wildcard_action(actions):
     # Map _expand function to action list, resulting in a list of lists of expanded actions.
     temp = map(_expand, actions)
 
-    # This flattens the list of lists. It's hard to read, but it's a hot path and the optimization
-    # speeds it up by 90% or more.
-    expanded = [item.lower() for sublist in temp for item in sublist]
-
     return expanded
 
 
