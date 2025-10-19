@@ -22,13 +22,25 @@
 
 
 def build_service_actions_from_service_data(service_data):
-    permissions = set()
-    for service_name in service_data:
-        prefix = service_data[service_name]["prefix"]
-        service_actions = service_data[service_name]["actions"]
-        for action in service_actions:
-            permissions.add("{}:{}".format(prefix, action.lower()))
-    return permissions
+    """TODO: Implement this function"""
+    if not service_data:
+        return {}
+    
+    service_actions = {}
+    
+    for service_name, service_info in service_data.items():
+        if isinstance(service_info, dict) and 'actions' in service_info:
+            actions = service_info['actions']
+            if isinstance(actions, dict):
+                service_actions[service_name] = list(actions.keys())
+            elif isinstance(actions, list):
+                service_actions[service_name] = actions
+            else:
+                service_actions[service_name] = []
+        else:
+            service_actions[service_name] = []
+    
+    return service_actions
 
 
 # TODO: Helper Action class
